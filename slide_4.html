@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+
+<body>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            // slides list
+            const pages = ["slide_3.html", "slide_4.html", "slide_5.html"];
+            let currentPage = window.location.pathname.split("/").pop();
+            let currentIndex = pages.indexOf(currentPage);
+
+            document.addEventListener("mousedown", function (e) {
+                if (e.button == 2) {
+                    e.preventDefault();
+                    if (currentIndex < pages.length - 1) {
+                        window.location.href = pages[currentIndex + 1];
+                    }
+                } else if (e.button == 0) {
+                    if (currentIndex > 0) {
+                        window.location.href = pages[currentIndex - 1];
+                    }
+                }
+            });
+
+            document.addEventListener("contextmenu", function (e) {
+                e.preventDefault();
+            })
+        })
+    </script>
+    <h1>Technologies in Project - Backend</h1>
+    <div style="display: flex; justify-content: space-between;">
+
+        <!-- Cột bên trái -->
+        <div style="flex: 1; margin-right: 40px;">
+
+            <!-- Java -->
+            <div style="display: flex; align-items: center; margin-bottom: 30px;">
+                <img src="./images/jQuery.png" alt="jQuery logo" width="200px" height="200px">
+                <div style="display: flex; flex-direction: column; margin-left: 20px;">
+                    <p class="tech-text-java">+ jQuery is fast and extensible.</p>
+                    <p class="tech-text-java">+ jQuery improves the performance of an application.</p>
+                    <p class="tech-text-java">+ Make web applications compatible with different browsers.</p>
+                    <p class="tech-text-java">+ jQuery makes it easy for users to write code, UI related functions with
+                        the minimum amount of code</p>
+                </div>
+            </div>
+
+            <!-- IntelliJ -->
+            <div style="display: flex; align-items: center; margin-bottom: 30px;">
+                <img src="./images/bootstrap.png" alt="Bootstrap Logo" width="200px" height="200px">
+                <div style="display: flex; flex-direction: column; margin-left: 20px;">
+                    <p class="tech-text-inteliJ">Component custom from client</p>
+                    <p class="tech-text-inteliJ">Change data viewmodel easyly</p>
+                    <p class="tech-text-inteliJ">Simple syntax</p>
+                    <p class="tech-text-inteliJ">embedded directly into the project</p>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Cột bên phải -->
+        <div style="display: flex; flex-direction: column; border-left: 2px solid #ddd; padding-left: 40px; justify-content: center; align-items: center;">
+    <div>
+        <img src="./images/knockoutJS.jpg" alt="database" style="margin-right: 50px; width: 400px; height: 300px;">
+    </div>
+    <div>
+        <img src="./images/spring_mvc.png" alt="database" style="margin-right: 50px; width: 400px; height: 300px;">
+    </div>
+</div>
+    </div>
+
+</body>
+
+</html>
+<style>
+    .tech-text-java {
+        font-size: 25px;
+        /* to ra */
+        font-weight: bold;
+        padding-left: 40px;
+        background: linear-gradient(90deg, #00c6ff, #0072ff, #00ffcc);
+        /* màu kiểu công nghệ */
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        margin-bottom: 5px;
+        margin-top: 5px;
+
+    }
+
+    .tech-text-inteliJ {
+        font-size: 25px;
+        /* to ra */
+        font-weight: bold;
+        padding-left: 40px;
+        background: linear-gradient(90deg, #00c6ff, #db149f, #ff8104);
+        /* màu kiểu công nghệ */
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        margin-bottom: 10px;
+        margin-top: 10px;
+
+    }
+</style>

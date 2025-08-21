@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+
+<body>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            // slides list
+            const pages = ["slide_1.html", "slide_2.html", "slide_3.html"];
+            let currentPage = window.location.pathname.split("/").pop();
+            let currentIndex = pages.indexOf(currentPage);
+
+            document.addEventListener("mousedown", function (e) {
+                if (e.button == 2) {
+                    e.preventDefault();
+                    if (currentIndex < pages.length - 1) {
+                        window.location.href = pages[currentIndex + 1];
+                    }
+                } else if (e.button == 0) {
+                    if (currentIndex > 0) {
+                        window.location.href = pages[currentIndex - 1];
+                    }
+                }
+            });
+
+            document.addEventListener("contextmenu", function (e) {
+                e.preventDefault();
+            })
+        })
+
+    </script>
+
+    <div style="display: flex;
+                justify-content: center;
+                height: 400px;
+                align-items: center;">
+        <img src="./images/erp_img.jpg" alt="ERP Image" width="400px" height="400px">
+    </div>
+    <div class="box_text">
+        <p>Human Resources (HR) refers to the people who work for an organization and the department that manages them
+        </p>
+        <p>HR is responsible for a wide range of activities, including recruiting, hiring, training, compensation, and
+            employee relations.</p>
+        <p>The main goal of HR is to ensure the organization has a productive and engaged workforce that contributes to
+            its
+            overall success. </p>
+    </div>
+
+</body>
+
+</html>
+<style>
+    box_text {
+        font-family: "Segoe UI", sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center; 
+    }
+
+    p {
+        font-size: 1.3rem;
+        line-height: 1.6;
+        text-align: center;
+        margin: 20px;
+        opacity: 0;
+        transform: translateY(30px);
+        animation: fadeUp 1s ease forwards;
+        text-align: center;
+    }
+
+
+    /* Animation */
+    @keyframes fadeUp {
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* delay cho từng đoạn */
+    p:nth-child(1) {
+        animation-delay: 0.2s;
+    }
+
+    p:nth-child(2) {
+        animation-delay: 0.6s;
+    }
+
+    p:nth-child(3) {
+        animation-delay: 1s;
+    }
+</style>

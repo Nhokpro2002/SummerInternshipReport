@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+
+<body>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            // slides list
+            const pages = ["slide_2.html", "slide_3.html", "slide_4.html"];
+            let currentPage = window.location.pathname.split("/").pop();
+            let currentIndex = pages.indexOf(currentPage);
+
+            document.addEventListener("mousedown", function (e) {
+                if (e.button == 2) {
+                    e.preventDefault();
+                    if (currentIndex < pages.length - 1) {
+                        window.location.href = pages[currentIndex + 1];
+                    }
+                } else if (e.button == 0) {
+                    if (currentIndex > 0) {
+                        window.location.href = pages[currentIndex - 1];
+                    }
+                }
+            });
+
+            document.addEventListener("contextmenu", function (e) {
+                e.preventDefault();
+            })
+        })
+    </script>
+    <h1>Technologies in Project - Backend</h1>
+    <div style="display: flex; justify-content: space-between;">
+
+  <!-- Cột bên trái -->
+  <div style="flex: 1; margin-right: 40px;">
+    
+    <!-- Java -->
+    <div style="display: flex; align-items: center; margin-bottom: 30px;">
+      <img src="./images/java_logo.jpg" alt="Java logo" width="200px" height="200px">
+      <div style="display: flex; flex-direction: column; margin-left: 20px;">
+        <p class="tech-text-java">Write once, run anywhere</p>
+        <p class="tech-text-java">Manage memory efficiently</p>
+        <p class="tech-text-java">Object - Oriented - Programming</p>
+      </div>
+    </div>
+
+    <!-- IntelliJ -->
+    <div style="display: flex; align-items: center; margin-bottom: 30px;">
+      <img src="./images/inteliJ_ide.jpg" alt="IntelliJ IDE Logo" width="200px" height="200px">
+      <div style="display: flex; flex-direction: column; margin-left: 20px;">
+        <p class="tech-text-inteliJ">Centralized task management</p>
+        <p class="tech-text-inteliJ">Develop and debug code flexibly</p>
+        <p class="tech-text-inteliJ">Supports multiple languages and technologies</p>
+        <p class="tech-text-inteliJ">Generate clean and fast code</p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Cột bên phải -->
+  <div style="display: flex; border-left: 2px solid #ddd; padding-left: 40px; justify-content: center; align-items: center;">
+    <!-- Nội dung khác ở đây -->
+    <img src="./images/database.webp" alt="database" style="margin-right: 50px;">
+  </div>
+
+</div>
+
+
+
+
+</body>
+
+</html>
+<style>
+    .tech-text-java {
+        font-size: 25px;
+        /* to ra */
+        font-weight: bold;
+        padding-left: 40px;
+        background: linear-gradient(90deg, #00c6ff, #0072ff, #00ffcc);
+        /* màu kiểu công nghệ */
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        
+    }
+
+    .tech-text-inteliJ {
+        font-size: 25px;
+        /* to ra */
+        font-weight: bold;
+        padding-left: 40px;
+        background: linear-gradient(90deg, #00c6ff, #db149f, #ff8104);
+        /* màu kiểu công nghệ */
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        margin-bottom: 10px;
+        margin-top: 10px;
+    
+    }
+</style>

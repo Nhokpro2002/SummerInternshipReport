@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+
+<body>
+    <script>
+document.addEventListener("DOMContentLoaded", function() {
+    // slides list
+    const pages = ["slide_5.html","slide_6.html", "slide_7.html"];
+    let currentPage = window.location.pathname.split("/").pop();
+    let currentIndex = pages.indexOf(currentPage);
+
+    document.addEventListener("mousedown", function(e) {
+        if (e.button == 2) {
+            e.preventDefault();
+            if (currentIndex < pages.length - 1) {
+                window.location.href = pages[currentIndex + 1];
+            }
+        } else if (e.button == 0) {
+            if (currentIndex > 0) {
+                window.location.href = pages[currentIndex - 1];
+            }
+        }
+    });
+
+    document.addEventListener("contextmenu", function(e) {
+        e.preventDefault();
+    })
+})
+    </script>
+</body>
+
+</html>
+<style>
+    body {
+        background-image: url(./images/last_slide.png);
+        background-size: cover;
+        /* Ảnh phủ hết màn hình */
+        background-position: center;
+        /* Căn giữa */
+        background-repeat: no-repeat;
+        height: 100vh;
+    }
+</style>
